@@ -1,0 +1,783 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>说走就走！· 随机旅行转盘 V3.4.2</title><style>
+*{box-sizing:border-box}body{margin:0;background:#fff9e8;color:#202020;font-family:system-ui,sans-serif}main{max-width:900px;margin:auto;padding:24px 18px}header{text-align:center;margin:10px 0 30px}h1{display:inline-block;background:#ff7779;color:white;border:3px solid #202020;border-radius:12px;padding:10px 24px;box-shadow:4px 5px #202020;transform:rotate(-2deg);margin:0;font-size:30px}header p{font-size:14px;font-weight:600}.layout{display:grid;grid-template-columns:280px 1fr;gap:36px;align-items:start}.card{background:#fff;border:3px solid #202020;border-radius:22px;padding:20px;box-shadow:6px 6px #202020}label{display:block;font-weight:800;margin:22px 0 10px}button,select{font:inherit;color:inherit}button{cursor:pointer;font-weight:800;border:2px solid #202020;border-radius:10px;background:white;padding:10px}button:disabled{opacity:.6;cursor:wait}.locbtn{width:100%;background:#ffda42;margin:10px 0}.status{font-size:13px;line-height:1.6}.chips{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.chip.active{background:#a8e6cf}select{width:100%;padding:10px;border:2px solid #202020;border-radius:9px;background:white}.wheelarea{text-align:center;min-width:0}.wheelwrap{position:relative;width:min(100%,460px);aspect-ratio:1;margin:12px auto 20px;border:5px solid #202020;border-radius:50%;padding:7px;background:white;box-shadow:9px 10px #20202025}canvas{width:100%;height:100%;display:block;border-radius:50%;transition:transform 4s cubic-bezier(.12,.72,.12,1)}.pointer{position:absolute;z-index:2;top:-18px;left:50%;transform:translateX(-50%);width:28px;height:39px;background:#ff7779;border:3px solid #202020;border-radius:14px 14px 9px 9px;clip-path:polygon(0 0,100% 0,100% 70%,50% 100%,0 70%)}.start{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);width:82px;height:82px;border:4px solid #202020;border-radius:50%;background:#fff;font-size:22px;box-shadow:0 3px #202020}.hint{background:#202020;color:white;border-radius:30px;padding:12px;font-size:13px}.result{display:none;margin-top:20px;text-align:center}.result.show{display:block}.result h2{font-size:30px;margin:8px}.kind,.distance,.note{font-size:13px}.actions{display:flex;gap:10px;margin-top:15px}.actions a,.actions button{flex:1;border:2px solid #202020;border-radius:10px;padding:12px;text-decoration:none;color:#202020;font-weight:800;background:#a8e6cf}.actions button{background:#ffda42}.note{line-height:1.7;color:#555}.foot{text-align:center;font-size:12px;color:#666;margin:24px}.dot.ok{color:green}@media(max-width:650px){main{padding:18px 14px}.layout{grid-template-columns:1fr;gap:22px}.card{padding:15px}header{margin-bottom:20px}h1{font-size:26px}.wheelwrap{width:min(90%,400px)}}
+.history{margin-top:28px}.history h3{margin-top:0}.history-row{padding:10px 0;border-bottom:1px dashed #aaa;font-size:14px}.guide{text-align:left;border-top:2px dashed #ccc;margin-top:18px;padding-top:8px}.guide a{font-size:13px}.guide p{font-size:14px;line-height:1.6}
+.trip-builder{margin-top:18px;padding-top:14px;border-top:2px dashed #ccc;text-align:left}
+.trip-builder h3{font-size:17px;margin:12px 0 8px}
+.saved-list{border:1px solid #ddd;border-radius:10px;padding:10px;min-height:42px;font-size:13px;background:#fff}
+.saved-row{padding:9px 0;border-bottom:1px dashed #ccc}
+.saved-row:last-child{border-bottom:0}
+.saved-title{font-weight:800;font-size:14px}
+.saved-meta{font-size:12px;color:#666;margin:3px 0 6px}
+.saved-actions{display:flex;gap:12px;flex-wrap:wrap}
+.saved-actions button{padding:5px 9px;font-size:12px;border-width:1px}
+.route-note{font-size:12px;color:#666;line-height:1.6}
+.guide-intro{font-size:13px;color:#555}.nearby-label{margin:10px 0 6px;font-size:13px}.nearby-select{max-width:220px;padding:8px}.sub-menu{border:2px solid #202020;border-radius:12px;margin:12px 0;background:#fff;overflow:hidden;text-align:left}.sub-menu summary{cursor:pointer;list-style:none;padding:13px 14px;font-weight:800;background:#fff4cf}.sub-menu summary::-webkit-details-marker{display:none}.sub-menu summary:after{content:"＋";float:right;font-weight:900}.sub-menu[open] summary:after{content:"－"}.count{font-size:12px;font-weight:600;color:#666;margin-left:6px}.place-list{padding:8px 12px}.place-item{padding:10px 2px;border-bottom:1px dashed #ccc}.place-item:last-child{border-bottom:0}.place-name{font-weight:800;font-size:14px}.place-meta{font-size:12px;color:#666;margin:4px 0}.place-links{display:flex;gap:12px;font-size:12px}.place-links a{color:#1769aa;text-decoration:underline}.list-state{font-size:13px;color:#666;line-height:1.6}.celebrate{animation:pop .55s ease}@keyframes pop{0%{transform:scale(.85)}65%{transform:scale(1.04)}100%{transform:scale(1)}}.confetti{position:fixed;top:-15px;pointer-events:none;z-index:100;width:10px;height:15px;animation:fall 2s linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}@media(max-width:650px){.layout{display:flex;flex-direction:column}.layout>section{width:100%}.wheelwrap{width:min(92%,400px)}.actions a,.actions button{font-size:13px;padding:10px 5px}.history{margin-top:20px}.start{width:70px;height:70px;font-size:19px}.card{box-shadow:4px 4px #202020}header p{font-size:12px}} 
+@media(max-width:850px){
+  .layout{grid-template-columns:1fr;gap:22px}
+  .card{width:100%;box-sizing:border-box}
+  .wheelarea{width:100%}
+  .wheelwrap{width:min(88vw,420px)}
+}
+@media(max-width:650px){
+  main{padding:16px 12px}
+  .layout{display:flex;flex-direction:column;gap:18px}
+  .layout>.card{order:1}
+  .layout>.wheelarea{order:2}
+  .map-live-values{left:7px;right:auto;top:7px;flex-direction:column;align-items:flex-start;gap:5px}
+  .map-value{font-size:10px;padding:4px 7px;max-width:calc(100% - 14px)}
+  .map-value strong{font-size:12px}
+  #rangeMap{height:245px}
+  .wheelwrap{width:min(88vw,390px);margin:12px auto 18px}
+  .range-presets button{flex:1;min-width:44px}
+}
+</style><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+<style>
+h1{background:#a8e6cf;color:#202020;transform:rotate(-1deg)}
+.range-panel{margin-top:18px;padding-top:4px}
+.range-panel h3{font-size:17px;margin:12px 0 4px}
+#rangeMap{height:250px;width:100%;border:2px solid #202020;border-radius:13px;overflow:hidden;background:#eaf0e5;position:relative;z-index:1}
+#mapPlaceholder{height:100%;display:flex;align-items:center;justify-content:center;padding:20px;text-align:center;color:#555;font-size:13px}
+.map-live-values{position:absolute;z-index:500;left:9px;right:9px;top:9px;display:flex;justify-content:space-between;gap:7px;pointer-events:none}
+.map-value{border:2px solid #202020;border-radius:10px;padding:6px 9px;font-size:12px;font-weight:900;box-shadow:2px 2px #20202055;background:#a8e6cf;color:#202020;white-space:nowrap}
+.map-value.max{background:#ffda42}
+.map-value strong{font-size:14px;margin-left:4px}
+.range-map-wrap{position:relative}
+.leaflet-container{font:12px system-ui,sans-serif}
+.map-legend{display:flex;flex-wrap:wrap;gap:12px;margin:9px 0;font-size:12px}
+.legend-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+.legend-dot.min{background:#269b78}.legend-dot.max{background:#e3a51a}
+.range-panel label{display:flex;justify-content:space-between;align-items:center;margin:15px 0 7px;font-size:13px}
+.range-panel label strong{font-variant-numeric:tabular-nums}
+.range-slider{width:100%;height:28px;accent-color:#269b78;cursor:pointer}
+.max-slider{accent-color:#d99b14}
+.range-presets{display:flex;gap:5px;flex-wrap:wrap;margin:7px 0}
+.range-presets button{font-size:11px;padding:6px 8px;border-width:1px}
+.range-presets button.selected{background:#ffda42}
+.range-panel .note{margin:7px 0}.locbtn{background:#ffda42}.start{background:#fff}
+@media(max-width:650px){.map-value{font-size:10px;padding:5px 6px}.map-value strong{font-size:12px}#rangeMap{height:250px}.range-presets button{flex:1;min-width:48px}.layout{gap:16px}.wheelwrap{width:min(88vw,380px)}}
+
+/* V3.3 layout: use the approved vertical composition on desktop and mobile */
+main{max-width:780px;margin:0 auto;padding:18px 14px}
+header{margin:8px 0 22px}
+.layout{display:flex;flex-direction:column;align-items:stretch;gap:20px}
+.layout>.card{order:1;width:100%;max-width:none}
+.layout>.wheelarea{order:2;width:100%;max-width:none}
+.wheelwrap{width:min(88vw,460px);margin:12px auto 18px}
+.wheelarea .hint{width:100%;max-width:620px;margin:0 auto}
+@media(min-width:851px){
+  main{max-width:780px}
+  .layout{display:flex;flex-direction:column}
+  .layout>.card,.layout>.wheelarea{width:100%}
+  .wheelwrap{width:min(62vw,460px)}
+}
+@media(max-width:850px){
+  main{max-width:680px;padding:16px 12px}
+  .layout{display:flex;flex-direction:column;gap:18px}
+  .layout>.card{order:1}
+  .layout>.wheelarea{order:2}
+  .wheelwrap{width:min(88vw,420px)}
+}
+@media(max-width:650px){
+  main{padding:14px 10px}
+  header{margin-bottom:16px}
+  .wheelwrap{width:min(90vw,390px)}
+  #rangeMap{height:245px}
+}
+
+/* Distance badges moved from map overlay to the right side of each slider title */
+.map-live-values{display:none!important}
+.range-panel label.range-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:15px 0 7px}
+.range-heading .map-value{display:inline-flex;align-items:center;flex:0 0 auto;padding:5px 10px;font-size:12px;line-height:1.25;box-shadow:2px 2px #20202055}
+.range-heading .map-value.min{background:#a8e6cf}
+.range-heading .map-value.max{background:#ffda42}
+.range-heading .map-value strong{font-size:13px;margin:0;white-space:nowrap}
+@media(max-width:420px){
+ .range-heading .map-value{padding:4px 7px;font-size:11px}
+ .range-heading .map-value strong{font-size:12px}
+}
+
+/* 地图设置采用全屏弹窗：首页仅保留入口卡片 */
+.range-open-card{width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:13px 14px;background:#eaf4e9;border:2px solid #202020;border-radius:14px;box-shadow:3px 3px #202020;font:inherit;cursor:pointer}
+.range-open-icon{font-size:25px}.range-open-copy{display:flex;flex-direction:column;gap:4px;flex:1}.range-open-copy strong{font-size:14px}.range-open-copy small{font-size:11px;color:#444}.range-open-arrow{font-size:26px;font-weight:900}
+.range-modal{display:none;position:fixed;inset:0;z-index:9999;align-items:center;justify-content:center;padding:16px}
+.range-modal.open{display:flex}.range-modal-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.62)}
+.range-modal-panel{position:relative;z-index:1;width:min(760px,100%);max-height:calc(100dvh - 32px);overflow:auto;background:#fffdf6;border:3px solid #202020;border-radius:20px;padding:16px;box-shadow:7px 7px #202020}
+.range-modal-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:0 0 12px;text-align:left}
+.range-modal-header h2{font-size:19px;margin:0 0 4px}.range-modal-header p{font-size:12px;color:#666;margin:0}
+.range-close{width:38px;height:38px;flex:0 0 38px;border:2px solid #202020;border-radius:50%;background:#ff7779;font-size:25px;line-height:1;cursor:pointer}
+.range-modal #rangeMap{height:min(42vh,360px);min-height:220px}
+.range-done{width:100%;margin-top:12px;padding:13px;background:#a8e6cf;border:2px solid #202020;border-radius:12px;font-weight:900;cursor:pointer}
+@media(max-width:650px){.range-modal{padding:0}.range-modal-panel{width:100%;height:100dvh;max-height:100dvh;border:0;border-radius:0;padding:14px 12px calc(14px + env(safe-area-inset-bottom));box-shadow:none}.range-modal #rangeMap{height:38vh;min-height:210px}.range-modal-header{padding-top:env(safe-area-inset-top)}}
+
+/* V3.3 layout polish: location header, filter card and wheel proportions */
+.location-top{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:stretch;min-height:74px}
+.location-info{min-width:0;padding:2px 0}
+.location-info>strong{display:block;font-size:16px}
+.location-info .status{margin-top:5px;overflow-wrap:anywhere}
+.location-side{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:4px;padding:10px 12px;border-radius:12px;background:#f5f8f1;border:1px solid #dce8d8}
+.location-side-icon{font-size:17px}
+.location-side strong{font-size:12px}
+.location-side small{font-size:11px;color:#666;line-height:1.45}
+.locbtn{display:block;width:100%;margin:12px 0 16px;padding:12px}
+.card{padding:22px 24px}
+.layout{gap:26px}
+.layout>.card{width:100%}
+.layout>.wheelarea{width:100%;padding:0 0 10px}
+.wheelwrap{width:clamp(300px,72%,560px);max-width:560px;margin:16px auto 22px}
+.wheelarea .hint{width:min(100%,680px);margin:0 auto}
+@media(max-width:650px){
+ .card{padding:16px}
+ .location-top{grid-template-columns:1fr 1fr;gap:9px;min-height:78px}
+ .location-side{padding:8px}
+ .location-side small{font-size:10px}
+ .locbtn{margin:10px 0 14px}
+ .wheelwrap{width:min(88vw,420px);max-width:420px;margin:14px auto 18px}
+ .layout{gap:20px}
+}
+@media(max-width:360px){
+ .location-top{grid-template-columns:1fr 0.9fr}
+ .location-info>strong{font-size:14px}
+ .location-side{padding:7px}
+ .wheelwrap{width:90vw}
+}
+
+/* 右上信息卡改为随机目的地，抽取后动态显示城市和省市 */
+.destination-side{background:#fff4d0;border-color:#f0d98b}
+.destination-side .location-side-icon{font-size:18px}
+.destination-side>strong{font-size:12px;color:#725400}
+.destination-side>b{font-size:15px;line-height:1.35;color:#202020;overflow-wrap:anywhere}
+.destination-side>small{font-size:11px;color:#6c6250;line-height:1.4}
+
+/* 将目的地类型与地图范围入口合并，减少重复标题和空白 */
+.integrated-range{margin-top:14px;padding-top:0}
+.integrated-range h3{margin:10px 0 4px}
+.integrated-range>.note{margin:4px 0 9px}
+.category-engine{display:none!important}
+.integrated-range .range-open-card{min-height:76px;padding:13px 14px;background:#eaf4e9}
+.integrated-range .range-open-copy{gap:5px}
+.integrated-range .range-category{font-size:12px;color:#202020}
+.integrated-range .range-category b{color:#26785e}
+
+/* 抽取记录并入随机目的地卡片，点击展开/收起 */
+.destination-side{padding:0;gap:0;overflow:hidden}
+.destination-trigger{display:flex;width:100%;flex-direction:column;align-items:flex-start;gap:5px;padding:10px 12px;border:0;background:transparent;text-align:left;color:#202020;font:inherit;cursor:pointer}
+.destination-title{display:flex;width:100%;align-items:center;gap:6px}
+.destination-title strong{font-size:12px;color:#725400}
+.destination-title .location-side-icon{font-size:18px}
+.history-count{margin-left:auto;font-size:10px;color:#806b37;background:#fff8df;border-radius:20px;padding:3px 7px}
+.destination-chevron{font-size:19px;line-height:1;color:#725400;transition:transform .2s}
+.destination-trigger[aria-expanded="true"] .destination-chevron{transform:rotate(180deg)}
+.destination-side .destination-trigger>b{font-size:15px;line-height:1.35;color:#202020;overflow-wrap:anywhere}
+.destination-side .destination-trigger>small{font-size:11px;color:#6c6250;line-height:1.4}
+.destination-history-panel{border-top:1px dashed #d8c98f;padding:9px 10px 10px;background:#fff9e8}
+.destination-history-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:5px;font-size:12px}
+.destination-history-heading button{padding:4px 8px;border:1px solid #202020;border-radius:7px;background:#fff;font-size:11px;cursor:pointer}
+.destination-history-list{max-height:190px;overflow:auto}
+.destination-history-list .history-row{padding:7px 2px;border-bottom:1px dashed #d9cda8;font-size:11px;line-height:1.5;overflow-wrap:anywhere}
+.destination-history-list .history-row:last-child{border-bottom:0}
+.destination-history-empty{font-size:11px;color:#766f5e;padding:7px 2px}
+@media(max-width:650px){.destination-history-list{max-height:160px}.destination-trigger{padding:8px 9px}.destination-title{gap:4px}}
+
+/* V3.3 顶部定位区修正：左右卡片等高、删除左侧空白感、压缩定位按钮 */
+.location-top{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:12px;
+  align-items:stretch;
+  min-height:0;
+}
+.location-info{
+  box-sizing:border-box;
+  min-width:0;
+  min-height:112px;
+  padding:12px 13px;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-start;
+  gap:7px;
+  border:1px solid #dce8d8;
+  border-radius:12px;
+  background:#f5f8f1;
+}
+.location-info>strong{display:block;font-size:15px;line-height:1.4}
+.location-info .status{margin-top:0;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+.location-side.destination-side{box-sizing:border-box;min-height:112px}
+.locbtn{
+  display:block;
+  width:100%;
+  min-height:44px;
+  padding:9px 12px;
+  margin:10px 0 14px;
+  line-height:1.35;
+}
+@media(max-width:650px){
+  .location-top{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px}
+  .location-info{min-height:104px;padding:10px}
+  .location-info>strong{font-size:14px}
+  .location-info .status{font-size:11px}
+  .location-side.destination-side{min-height:104px}
+  .locbtn{min-height:43px;margin:9px 0 13px;padding:8px 10px}
+}
+@media(max-width:360px){
+  .location-top{gap:7px}
+  .location-info{padding:8px}
+  .location-info>strong{font-size:13px}
+  .location-side.destination-side .destination-trigger{padding:8px}
+}
+
+/* V3.3：定位按钮并入当前位置卡片；音效改为右上角扬声器开关 */
+header{position:relative;padding-right:42px}
+.sound-toggle{position:absolute;right:2px;top:8px;width:40px;height:40px;border:2px solid #202020;border-radius:50%;background:#fff4d0;box-shadow:2px 2px #202020;font-size:19px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.location-info{display:flex;flex-direction:column;align-items:stretch;gap:7px}
+.location-info .status{margin-top:0}
+.location-info .locbtn{width:100%;min-height:38px;margin:4px 0 0;padding:7px 10px;border-radius:10px;font-size:13px;box-shadow:2px 2px #202020}
+#sound[hidden]{display:none!important}
+@media(max-width:650px){
+ header{padding-right:40px}
+ .sound-toggle{right:0;top:5px;width:36px;height:36px;font-size:17px}
+ .location-info{gap:6px}
+ .location-info .locbtn{min-height:36px;font-size:12px;padding:6px 7px}
+}
+
+/* V3.3 整体收窄：桌面端内容最大宽度略缩小，手机端仍自适应 */
+@media(min-width:651px){
+  main{max-width:900px}
+  .layout>.card{min-width:0}
+}
+@media(max-width:650px){
+  main{max-width:100%;width:100%}
+}
+
+/* 上半部分外框与下方转盘视觉对齐：桌面端居中收窄，手机端保持自适应 */
+@media(min-width:651px){
+  .layout>.card{
+    width:min(100%,620px);
+    max-width:620px;
+    margin-left:auto;
+    margin-right:auto;
+    box-sizing:border-box;
+  }
+  .layout>.wheelarea{
+    width:min(100%,620px);
+    max-width:620px;
+    margin-left:auto;
+    margin-right:auto;
+  }
+}
+@media(max-width:650px){
+  .layout>.card{
+    width:100%;
+    max-width:100%;
+    box-sizing:border-box;
+  }
+  .layout>.wheelarea{
+    width:100%;
+    max-width:100%;
+  }
+}
+
+/* 上半部分控制卡缩小约四分之一；转盘尺寸保持不变 */
+@media(min-width:651px){
+  .layout>.card{
+    width:min(100%,465px);
+    max-width:465px;
+    margin-left:auto;
+    margin-right:auto;
+  }
+}
+@media(max-width:650px){
+  .layout>.card{
+    width:100%;
+    max-width:100%;
+  }
+}
+
+/* V3.4 第二界面：随机目的地卡片进入详情，历史记录独立折叠 */
+.destination-card-top{display:flex;align-items:stretch;gap:4px}
+.destination-side .destination-trigger{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:5px;padding:10px 8px 10px 12px;border:0;background:transparent;text-align:left;color:#202020;font:inherit;cursor:pointer}
+.destination-side .destination-title{display:flex;width:100%;align-items:center;gap:6px}
+.destination-side .destination-title strong{font-size:12px;color:#725400}
+.destination-open-mark{margin-left:auto;font-size:22px;color:#725400}
+.destination-side .destination-trigger>b{font-size:15px;line-height:1.35;color:#202020;overflow-wrap:anywhere}
+.destination-side .destination-trigger>small{font-size:11px;color:#6c6250;line-height:1.4}
+.history-toggle{flex:0 0 auto;align-self:flex-start;display:flex;align-items:center;gap:5px;padding:12px 9px 8px 3px;border:0;background:transparent;color:#725400;cursor:pointer}
+.history-toggle .history-count{font-size:10px}
+.history-toggle .destination-chevron{font-size:17px;transition:transform .2s}
+.history-toggle[aria-expanded="true"] .destination-chevron{transform:rotate(180deg)}
+.destination-page{max-width:760px;margin:0 auto;padding:18px 16px 36px;box-sizing:border-box}
+.destination-page[hidden]{display:none!important}
+.destination-page-header{position:relative;display:flex;align-items:center;gap:12px;padding:12px 14px;margin-bottom:14px;background:#a8e6cf;border:3px solid #202020;border-radius:16px;box-shadow:4px 4px #202020}
+.back-wheel{border:2px solid #202020;border-radius:10px;background:#fff;padding:8px 11px;font-weight:800;cursor:pointer;white-space:nowrap}
+.destination-page-heading{display:flex;flex:1;flex-direction:column;gap:3px;text-align:center}
+.destination-page-heading strong{font-size:20px}
+.destination-page-heading span{font-size:11px;color:#4f625a}
+.destination-page-icon{font-size:25px}
+.destination-page-content .result{display:block!important;width:100%;max-width:none;margin:0;box-sizing:border-box;padding:18px;border:3px solid #202020;border-radius:20px;background:#fff;box-shadow:5px 5px #202020}
+.destination-page-content .result:not(.show){display:block!important}
+.destination-page-content .result h2{font-size:28px;margin:8px 0}
+.destination-page-content .actions{display:flex;flex-wrap:wrap;gap:9px}
+.destination-page-content .actions a,.destination-page-content .actions button{flex:1 1 130px;min-height:42px;display:inline-flex;align-items:center;justify-content:center;text-align:center;padding:9px 12px;border:2px solid #202020;border-radius:12px;background:#a8e6cf;color:#202020;font-weight:800;text-decoration:none;box-shadow:2px 2px #202020;cursor:pointer}
+.destination-page-content .actions button{background:#ffda42}
+.destination-page-content .guide{margin-top:16px}
+.destination-page-content .sub-menu{margin:12px 0;border:2px solid #202020;border-radius:14px;overflow:hidden;background:#fffdf6}
+.destination-page-content .sub-menu summary{padding:13px 14px;background:#eaf4e9;font-weight:800;cursor:pointer}
+.destination-page-content .place-list{padding:8px 12px}
+.destination-page-content .place-item{padding:12px 2px;border-bottom:1px dashed #d6d6c8}
+.destination-page-content .place-name{font-weight:800;font-size:15px}
+.destination-page-content .place-meta{font-size:12px;color:#6a6a60;margin:4px 0 8px}
+.destination-page-content .place-links{display:flex;flex-wrap:wrap;gap:7px}
+.destination-page-content .place-links a,.destination-page-content .place-links button{font-size:11px;padding:6px 8px;border:1px solid #333;border-radius:8px;background:#fff;color:#222;text-decoration:none;cursor:pointer}
+.destination-page-content .trip-builder{margin-top:16px;padding:14px;border:2px solid #202020;border-radius:14px;background:#f4f8ee}
+@media(max-width:650px){
+ .destination-page{padding:12px 10px 28px}
+ .destination-page-header{padding:10px;gap:7px}
+ .destination-page-heading strong{font-size:17px}
+ .back-wheel{font-size:12px;padding:7px 8px}
+ .destination-page-content .result{padding:13px}
+ .destination-page-content .result h2{font-size:24px}
+ .destination-page-content .actions a,.destination-page-content .actions button{flex-basis:calc(50% - 8px);font-size:13px}
+}
+
+/* V3.4.1 手机窄屏修复：定位与随机目的地上下排列，避免目的地文字逐字换行 */
+@media (max-width: 650px) {
+  .location-top {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    align-items: stretch;
+  }
+  .location-info {
+    min-height: 0;
+    padding: 12px;
+  }
+  .location-side.destination-side {
+    min-height: 0;
+    width: 100%;
+  }
+  .destination-card-top {
+    width: 100%;
+    align-items: center;
+    gap: 8px;
+  }
+  .destination-side .destination-trigger {
+    min-width: 0;
+    flex: 1 1 auto;
+    padding: 11px 10px;
+    gap: 6px;
+  }
+  .destination-side .destination-title {
+    width: 100%;
+    min-width: 0;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+  }
+  .destination-side .destination-title strong {
+    white-space: nowrap;
+    font-size: 13px;
+  }
+  .destination-side .destination-trigger > b,
+  .destination-side .destination-trigger > small {
+    display: block;
+    width: 100%;
+    overflow-wrap: anywhere;
+    word-break: normal;
+  }
+  .history-toggle {
+    flex: 0 0 auto;
+    padding: 10px 10px 10px 4px;
+    white-space: nowrap;
+  }
+  .history-toggle .history-count {
+    font-size: 11px;
+  }
+  .location-info .locbtn {
+    min-height: 42px;
+    font-size: 14px;
+  }
+}
+
+
+/* V3.4.2：手机端布局与转盘正圆修复 */
+.location-top{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+  gap:10px!important;
+  align-items:stretch!important;
+}
+.location-info,.location-side.destination-side{
+  min-width:0!important;
+  width:100%!important;
+}
+.destination-card-top{display:flex!important;align-items:center!important;width:100%!important;min-width:0!important;gap:4px!important}
+.destination-side .destination-trigger{min-width:0!important;flex:1 1 auto!important;width:0!important}
+.destination-side .destination-title{display:flex!important;align-items:center!important;flex-wrap:nowrap!important;white-space:nowrap!important;min-width:0!important}
+.destination-side .destination-title strong{white-space:nowrap!important;font-size:clamp(11px,3.2vw,13px)!important}
+.destination-side .destination-trigger>b,.destination-side .destination-trigger>small{width:100%;overflow-wrap:anywhere;word-break:normal}
+.history-toggle{flex:0 0 auto!important;white-space:nowrap!important;padding:8px 7px!important}
+.wheelarea{width:100%!important;min-width:0!important;display:flex;flex-direction:column;align-items:center}
+.wheelwrap{
+  width:min(88vw,420px)!important;
+  height:min(88vw,420px)!important;
+  min-width:0!important;
+  max-width:420px!important;
+  max-height:420px!important;
+  aspect-ratio:1/1!important;
+  flex:0 0 auto!important;
+  box-sizing:border-box!important;
+  border-radius:50%!important;
+  overflow:visible!important;
+}
+.wheelwrap canvas{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  aspect-ratio:1/1!important;
+  object-fit:contain!important;
+  border-radius:50%!important;
+}
+.wheelarea .hint{width:100%!important}
+.destination-trigger,.history-toggle{touch-action:manipulation}
+@media(max-width:390px){
+  .card{padding:12px!important}
+  .location-top{gap:7px!important}
+  .location-info{padding:9px!important}
+  .location-info>strong{font-size:12px!important}
+  .location-info .status{font-size:10px!important;line-height:1.35}
+  .location-info .locbtn{font-size:11px!important;min-height:34px!important;padding:5px 4px!important}
+  .destination-side .destination-trigger{padding:8px 5px!important}
+  .destination-side .destination-title strong{font-size:10px!important}
+  .history-count{font-size:9px!important;padding:3px 5px!important}
+}
+@media(min-width:651px){
+  .wheelwrap{width:min(62vw,460px)!important;height:min(62vw,460px)!important;aspect-ratio:1/1!important}
+}
+
+</style>
+</head><body><main><header><h1>说走就走！ 🎲</h1><p>随机一座城，开启一天好心情。</p><button type="button" id="soundToggle" class="sound-toggle" aria-label="关闭转盘音效" title="关闭转盘音效">🔊</button></header><div class="layout"><section class="card">
+<div class="location-top">
+  <div class="location-info"><strong>📍 你的当前位置</strong><div class="status"><span id="dot"></span><span id="locationText">尚未获取定位</span></div><button id="locBtn" class="locbtn">获取我的位置</button></div>
+  <div class="location-side destination-side">
+  <div class="destination-card-top">
+    <button type="button" id="destinationOpen" class="destination-trigger" aria-label="打开随机目的地详情">
+      <span class="destination-title"><span class="location-side-icon">🎯</span><strong>随机目的地</strong><span class="destination-open-mark">›</span></span>
+      <b id="destinationText">等待抽取</b>
+      <small id="destinationRegion">抽中后显示目的地所属省市</small>
+    </button>
+    <button type="button" id="destinationToggle" class="history-toggle" aria-expanded="false" aria-controls="destinationHistoryPanel">
+      <span class="history-count" id="historyCount">0 条记录</span><span class="destination-chevron" id="destinationChevron">⌄</span>
+    </button>
+  </div>
+  <div id="destinationHistoryPanel" class="destination-history-panel" hidden>
+    <div class="destination-history-heading"><strong>🕒 历史抽取记录</strong><button type="button" id="clearHistory">清空</button></div>
+    <div id="history" class="destination-history-list"></div>
+  </div>
+</div>
+</div>
+<section class="range-panel integrated-range">
+<h3>🗺️ 探索范围地图</h3>
+<p class="note">目的地类型与距离范围已整合在这里，点击进入地图调整。</p>
+<div id="categories" class="chips category-engine" aria-hidden="true"><button class="chip active" data-cat="city" tabindex="-1">地级市 / 县级市</button></div>
+<button type="button" id="openRangeMap" class="range-open-card">
+  <span class="range-open-icon">🗺️</span>
+  <span class="range-open-copy">
+    <strong>地图设置</strong>
+    <small class="range-category">目的地类型：<b>地级市 / 县级市</b></small>
+    <small>绿色内圈：<b id="homeMinValue">30 公里</b>　黄色外圈：<b id="homeMaxValue">250 公里</b></small>
+  </span>
+  <span class="range-open-arrow">›</span>
+</button>
+<input id="radius" type="hidden" value="250000">
+<input id="minimum" type="hidden" value="30000">
+</section>
+<div id="rangeMapModal" class="range-modal" aria-hidden="true">
+  <div class="range-modal-backdrop" data-close-range></div>
+  <section class="range-modal-panel" role="dialog" aria-modal="true" aria-labelledby="rangeModalTitle">
+    <header class="range-modal-header">
+      <div><h2 id="rangeModalTitle">🗺️ 探索范围设置</h2><p>拖动地图圆圈，或使用滑动条调整距离</p></div>
+      <button type="button" id="closeRangeMap" class="range-close" aria-label="关闭地图设置">×</button>
+    </header>
+    <div class="range-map-wrap"><div id="rangeMap" role="application" aria-label="探索范围地图"><div id="mapPlaceholder">请先点击「获取我的位置」显示地图</div></div></div>
+    <div class="map-legend"><span><i class="legend-dot min"></i>绿色内圈：最小距离</span><span><i class="legend-dot max"></i>黄色外圈：最大距离</span></div>
+    <label for="minRange" class="range-heading"><span>绿色内圈 · 最小距离</span><span class="map-value min"><strong id="minValue">30 公里</strong></span></label>
+    <input id="minRange" class="range-slider min-slider" type="range" min="0" max="295000" step="5000" value="30000">
+    <label for="maxRange" class="range-heading"><span>黄色外圈 · 最大距离</span><span class="map-value max"><strong id="maxValue">250 公里</strong></span></label>
+    <input id="maxRange" class="range-slider max-slider" type="range" min="30000" max="300000" step="5000" value="250000">
+    <div class="range-presets"><button type="button" data-max="100000">100km</button><button type="button" data-max="150000">150km</button><button type="button" data-max="200000">200km</button><button type="button" data-max="250000" class="selected">250km</button><button type="button" data-max="300000">300km</button></div>
+    <p class="note">圆圈按直线距离筛选；驾车里程请在导航中确认。</p>
+    <button type="button" id="doneRangeMap" class="range-done">完成设置，返回首页</button>
+  </section>
+</div><input id="sound" type="checkbox" checked hidden><p class="note">点击转盘中央的「开转」，从地图内外圈之间符合条件的城市中随机抽取。</p></section><section class="wheelarea"><div class="wheelwrap"><canvas id="wheel" width="800" height="800" aria-label="随机城市转盘"></canvas><div class="pointer"></div><button class="start" id="start">开转</button></div><div class="hint" id="hint">👇 点击开转，发现你的下一站！</div><section class="card result" id="result"><span id="resultEmoji">🎉</span> <span class="kind" id="resultKind"></span><h2 id="resultName"></h2><div id="region" class="distance"></div><div class="distance" id="resultDistance"></div><div class="actions"><a id="mapLink" target="_blank" rel="noopener">地图导航</a><button id="again">再转一次</button></div><div class="actions"><a id="amap" target="_blank" rel="noopener">高德地图</a><a id="bmap" target="_blank" rel="noopener">百度地图</a></div><div class="guide"><h3>🧭 目的地探索</h3><p class="guide-intro">展开下方菜单，查看这座城市附近的景点和美食。</p><label class="nearby-label" for="nearbyRadius">搜索范围</label><select id="nearbyRadius" class="nearby-select"><option value="10000">周边10公里</option><option value="20000" selected>周边20公里</option><option value="30000">周边30公里</option><option value="50000">周边50公里</option></select><details class="sub-menu" open><summary>🏞️ 当地景点 <span id="sightCount" class="count">等待查询</span></summary><div id="sightList" class="place-list"><p class="list-state">抽中城市后自动查询景点。</p></div></details><details class="sub-menu"><summary>🍜 当地美食与餐饮 <span id="foodCount" class="count">等待查询</span></summary><div id="foodList" class="place-list"><p class="list-state">抽中城市后自动查询餐饮地点。</p></div></details><div class="actions"><a id="foodLink" target="_blank" rel="noopener">查看更多美食</a><a id="sightLink" target="_blank" rel="noopener">查看更多景点</a></div><section class="trip-builder"><h3>⭐ 我的收藏</h3><div id="favoriteList" class="saved-list">还没有收藏景点。点击景点旁边的“收藏”即可保存。</div><h3>🗺️ 一日游路线规划</h3><p class="guide-intro">在景点列表点击“加入行程”，按你想去的顺序安排停靠点。</p><div id="itineraryList" class="saved-list">还没有添加行程。</div><div class="actions"><button id="clearItinerary" type="button">清空行程</button><a id="routeLink" target="_blank" rel="noopener">打开路线导航</a></div><p class="route-note" id="routeNote">建议先选择2～5个景点。路线按添加顺序串联，实际路况和游览时间请在地图中确认。</p></section></div></section></section></div><p class="foot">地图数据 © OpenStreetMap · 定位发送至地图查询及地址解析服务 · 历史记录保存在本机 · 请在出发前确认路线</p></main>
+<section id="destinationPage" class="destination-page" hidden aria-label="目的地详情">
+  <header class="destination-page-header">
+    <button type="button" id="backToWheel" class="back-wheel">← 返回转盘</button>
+    <div class="destination-page-heading"><strong id="destinationPageTitle">目的地探索</strong><span>发现当地景点与特色美食</span></div>
+    <span class="destination-page-icon">🧭</span>
+  </header>
+  <div id="destinationPageContent" class="destination-page-content"><div class="card"><p>请先在首页转动转盘，抽取目的地后再查看当地景点与美食。</p></div></div>
+</section>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script><script>
+const $=id=>document.getElementById(id);
+const resultPanel=$('result');
+$('destinationPageContent').append(resultPanel);
+let position=null, category='city', places=[], last=null;
+const config={
+ city:{emoji:'🏙️',label:'随机城市',filters:['[place~\"^(city|town)$\"]']},
+ all:{emoji:'🎲',label:'随机地点',filters:['[amenity~"^(restaurant|fast_food|cafe|bar|pub|ice_cream|cinema|theatre|arts_centre|marketplace|community_centre)$"]','[leisure~"^(park|garden|playground|water_park)$"]','[tourism~"^(attraction|museum|gallery|viewpoint|zoo|aquarium|theme_park)$"]','[shop]','[historic]']},
+ food:{emoji:'🍜',label:'美食',filters:['[amenity~"^(restaurant|fast_food|food_court|ice_cream)$"]']},
+ cafe:{emoji:'☕',label:'咖啡馆',filters:['[amenity~"^(cafe|coffee_shop|tea)$"]']},
+ park:{emoji:'🌳',label:'公园',filters:['[leisure~"^(park|garden|playground|nature_reserve)$"]']},
+ sight:{emoji:'🏯',label:'景点',filters:['[tourism~"^(attraction|museum|gallery|viewpoint|zoo|aquarium|theme_park)$"]','[historic]']},
+ shop:{emoji:'🛍️',label:'购物',filters:['[shop]','[shop=mall]']},
+ fun:{emoji:'🎮',label:'娱乐',filters:['[amenity~"^(cinema|theatre|bowling_alley|nightclub|arts_centre)$"]','[leisure~"^(amusement_arcade|water_park)$"]']}
+};
+function setStatus(t,ok=false){$('locationText').textContent=t;$('dot').className='dot'+(ok?' ok':'')}
+function getLocation(){return new Promise((resolve,reject)=>{if(!navigator.geolocation)return reject(new Error('当前浏览器不支持定位功能'));navigator.geolocation.getCurrentPosition(p=>resolve({lat:p.coords.latitude,lon:p.coords.longitude}),e=>reject(new Error(e.code===1?'你拒绝了定位权限，请在浏览器设置中允许定位。':'定位失败，请检查 GPS 或网络后重试。')),{enableHighAccuracy:true,timeout:15000,maximumAge:60000})})}
+
+let rangeMap=null, minCircle=null, maxCircle=null, minHandle=null, maxHandle=null, centerMarker=null, mapReady=false;
+const MIN_LIMIT=0, MAX_LIMIT=300000, STEP=5000;
+function readRanges(){return {min:Number($('minimum').value),max:Number($('radius').value)};}
+function formatKm(m){return Math.round(m/1000)+' 公里';}
+function syncRangeLabels(){
+ const r=readRanges();$('minValue').textContent=formatKm(r.min);$('maxValue').textContent=formatKm(r.max);
+ $('minRange').value=String(r.min);$('maxRange').value=String(r.max);
+ $('minimum').value=String(r.min);$('radius').value=String(r.max);
+ document.querySelectorAll('[data-max]').forEach(b=>b.classList.toggle('selected',Number(b.dataset.max)===r.max));
+}
+function pointAtDistance(center,meters){const lat=center.lat+(meters/111320);const lon=center.lon;return [lat,lon];}
+function moveHandleToCircle(handle,meters){
+ if(!rangeMap||!position||!handle)return;
+ const pt=pointAtDistance(position,meters);handle.setLatLng(pt);
+}
+function updateMapCircles(){
+ if(!rangeMap||!position||!minCircle||!maxCircle)return;
+ const r=readRanges();minCircle.setRadius(r.min);maxCircle.setRadius(r.max);
+ moveHandleToCircle(minHandle,r.min);moveHandleToCircle(maxHandle,r.max);
+}
+function setRangeValues(which,value){
+ let r=readRanges();value=Math.max(0,Math.min(MAX_LIMIT,Math.round(Number(value)/STEP)*STEP));
+ if(which==='min'){r.min=Math.min(value,Math.max(0,r.max-STEP));}
+ else{r.max=Math.max(value,r.min+STEP);r.max=Math.min(MAX_LIMIT,r.max);r.min=Math.min(r.min,r.max-STEP);}
+ $('minimum').value=String(r.min);$('radius').value=String(r.max);
+ syncRangeLabels();updateMapCircles();refreshHomeRangeValues();cacheKey='';
+}
+function initRangeMap(){
+ if(!position)return;
+ if(!window.L){$('mapPlaceholder').textContent='地图组件加载失败，请检查网络连接；仍可使用下方滑动条设置范围。';return;}
+ if(!rangeMap){
+  const el=$('rangeMap');const placeholder=$('mapPlaceholder');if(placeholder)placeholder.remove();
+  rangeMap=L.map(el,{scrollWheelZoom:false}).setView([position.lat,position.lon],8);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap'}).addTo(rangeMap);
+  centerMarker=L.circleMarker([position.lat,position.lon],{radius:7,color:'#fff',weight:3,fillColor:'#e34b4b',fillOpacity:1}).addTo(rangeMap).bindTooltip('你的位置');
+  minCircle=L.circle([position.lat,position.lon],{radius:30000,color:'#269b78',weight:3,fillColor:'#68c9c4',fillOpacity:.18}).addTo(rangeMap);
+  maxCircle=L.circle([position.lat,position.lon],{radius:250000,color:'#d99b14',weight:3,fillColor:'#ffda42',fillOpacity:.13,dashArray:'7 6'}).addTo(rangeMap);
+  const handleIcon=L.divIcon({className:'range-handle-icon',html:'<div style="width:18px;height:18px;border:3px solid #202020;border-radius:50%;background:#a8e6cf;box-shadow:0 1px 4px #555"></div>',iconSize:[18,18],iconAnchor:[9,9]});
+  const maxIcon=L.divIcon({className:'range-handle-icon',html:'<div style="width:18px;height:18px;border:3px solid #202020;border-radius:50%;background:#ffda42;box-shadow:0 1px 4px #555"></div>',iconSize:[18,18],iconAnchor:[9,9]});
+  minHandle=L.marker(pointAtDistance(position,30000),{draggable:true,icon:handleIcon}).addTo(rangeMap).bindTooltip('拖动调整最小距离');
+  maxHandle=L.marker(pointAtDistance(position,250000),{draggable:true,icon:maxIcon}).addTo(rangeMap).bindTooltip('拖动调整最大距离');
+  minHandle.on('dragend',()=>{const d=rangeMap.distance([position.lat,position.lon],minHandle.getLatLng());setRangeValues('min',d);});
+  maxHandle.on('dragend',()=>{const d=rangeMap.distance([position.lat,position.lon],maxHandle.getLatLng());setRangeValues('max',d);});
+  mapReady=true;
+ }else{
+  rangeMap.setView([position.lat,position.lon],8);
+  centerMarker.setLatLng([position.lat,position.lon]);
+  minCircle.setLatLng([position.lat,position.lon]);maxCircle.setLatLng([position.lat,position.lon]);
+ }
+ syncRangeLabels();updateMapCircles();
+ setTimeout(()=>rangeMap.invalidateSize(),100);
+}
+$('minRange').addEventListener('input',e=>setRangeValues('min',e.target.value));
+$('maxRange').addEventListener('input',e=>setRangeValues('max',e.target.value));
+document.querySelectorAll('[data-max]').forEach(b=>b.addEventListener('click',()=>setRangeValues('max',b.dataset.max)));
+syncRangeLabels();
+function refreshHomeRangeValues(){const r=readRanges();$('homeMinValue').textContent=formatKm(r.min);$('homeMaxValue').textContent=formatKm(r.max);}
+function openRangeModal(){const modal=$('rangeMapModal');modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';if(position){initRangeMap();setTimeout(()=>{if(rangeMap){rangeMap.invalidateSize();rangeMap.setView([position.lat,position.lon],rangeMap.getZoom()||8)}},100);}}
+function closeRangeModal(){const modal=$('rangeMapModal');modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.style.overflow='';refreshHomeRangeValues();}
+$('openRangeMap').addEventListener('click',openRangeModal);
+$('closeRangeMap').addEventListener('click',closeRangeModal);
+$('doneRangeMap').addEventListener('click',closeRangeModal);
+document.querySelectorAll('[data-close-range]').forEach(el=>el.addEventListener('click',closeRangeModal));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('rangeMapModal').classList.contains('open'))closeRangeModal();});
+refreshHomeRangeValues();
+$('locBtn').onclick=async()=>{try{setStatus('正在获取定位…');position=await getLocation();if($('rangeMapModal').classList.contains('open'))initRangeMap();setStatus(`定位成功 · ${position.lat.toFixed(3)}, ${position.lon.toFixed(3)}`,true)}catch(e){setStatus(e.message);alert(e.message)}};
+$('categories').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(!b)return;category=b.dataset.cat;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('active',x===b));$('result').classList.remove('show')});
+function haversine(a,b){const r=Math.PI/180,dLat=(b.lat-a.lat)*r,dLon=(b.lon-a.lon)*r,x=Math.sin(dLat/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(dLon/2)**2;return 6371000*2*Math.atan2(Math.sqrt(x),Math.sqrt(1-x))}
+function classify(tags){if(tags.place==='city'||tags.place==='town')return '城市';if(tags.amenity&&/restaurant|fast_food|food_court|ice_cream/.test(tags.amenity))return '美食';if(tags.amenity&&/cafe|coffee_shop|tea/.test(tags.amenity))return '咖啡馆';if(tags.leisure)return '公园/休闲';if(tags.tourism)return '景点';if(tags.historic)return '历史景点';if(tags.shop)return '购物';return '休闲娱乐'}
+function getName(tags){return tags['name:zh']||tags['name:ja']||tags.name||tags.brand||tags.operator||''}
+
+async function overpass(query){
+ const endpoints=[
+  'https://overpass.private.coffee/api/interpreter',
+  'https://maps.mail.ru/osm/tools/overpass/api/interpreter',
+  'https://overpass.nchc.org.tw/api/interpreter',
+  'https://overpass-api.de/api/interpreter'
+ ];
+ const errors=[];
+ for(const url of endpoints){
+  const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),30000);
+  try{
+   const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8','Accept':'application/json'},body:'data='+encodeURIComponent(query),signal:ctl.signal});
+   const raw=await r.text();
+   if(!r.ok)throw Error('HTTP '+r.status);
+   let data;
+   try{data=JSON.parse(raw);}catch(_){throw Error('服务器暂时没有返回地图数据');}
+   if(data.remark)throw Error('地图查询繁忙');
+   if(!Array.isArray(data.elements))throw Error('地图数据格式异常');
+   return data.elements;
+  }catch(e){errors.push(e.name==='AbortError'?'连接超时':e.message);}
+  finally{clearTimeout(timer);}
+ }
+ throw Error('在线地图服务暂时不可用');
+}
+async function reverse(p){const url='https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=10&accept-language=zh-CN&lat='+p.lat+'&lon='+p.lon;const ctl=new AbortController();const timer=setTimeout(()=>ctl.abort(),12000);try{const r=await fetch(url,{headers:{'Accept':'application/json'},signal:ctl.signal});if(!r.ok)throw Error('地址查询失败');const d=JSON.parse(await r.text());return d.address||{};}finally{clearTimeout(timer);}}
+function addressText(a){return [...new Set([a.state||a.province,a.city||a.prefecture||a.county||a.town].filter(Boolean))].join(' · ');}
+let currentCity='';
+async function updateCity(){const pos=position;try{const a=await reverse(pos);if(position!==pos)return;currentCity=addressText(a)||a.country||'未知城市';setStatus('当前位置：'+currentCity,true);}catch(e){if(position===pos)setStatus('定位成功（城市名称暂不可用）',true);}}
+const FALLBACK_CITIES=[
+ {name:'嘉兴市',lat:30.7539,lon:120.7585},{name:'杭州市',lat:30.2741,lon:120.1551},
+ {name:'湖州市',lat:30.8943,lon:120.0868},{name:'苏州市',lat:31.2989,lon:120.5853},
+ {name:'上海市',lat:31.2304,lon:121.4737},{name:'南通市',lat:31.9802,lon:120.8943},
+ {name:'无锡市',lat:31.4912,lon:120.3119},{name:'常州市',lat:31.8107,lon:119.9737},
+ {name:'镇江市',lat:32.1878,lon:119.4250},{name:'南京市',lat:32.0603,lon:118.7969},
+ {name:'扬州市',lat:32.3942,lon:119.4129},{name:'泰州市',lat:32.4558,lon:119.9255},
+ {name:'盐城市',lat:33.3477,lon:120.1636},{name:'宁波市',lat:29.8683,lon:121.5440},
+ {name:'绍兴市',lat:30.0303,lon:120.5802},{name:'金华市',lat:29.0781,lon:119.6474},
+ {name:'台州市',lat:28.6564,lon:121.4208},{name:'舟山市',lat:29.9853,lon:122.2072},
+ {name:'合肥市',lat:31.8206,lon:117.2272},{name:'芜湖市',lat:31.3525,lon:118.4331},
+ {name:'宣城市',lat:30.9407,lon:118.7587},{name:'黄山市',lat:29.7147,lon:118.3376},
+ {name:'滁州市',lat:32.3016,lon:118.3171},{name:'昆山市',lat:31.3856,lon:120.9807},
+ {name:'常熟市',lat:31.6538,lon:120.7525},{name:'张家港市',lat:31.8755,lon:120.5555},
+ {name:'太仓市',lat:31.4580,lon:121.1298},{name:'江阴市',lat:31.9200,lon:120.2854},
+ {name:'宜兴市',lat:31.3400,lon:119.8230},{name:'海安市',lat:32.5330,lon:120.4670},
+ {name:'如皋市',lat:32.3716,lon:120.5740},{name:'启东市',lat:31.8108,lon:121.6550},
+ {name:'义乌市',lat:29.3068,lon:120.0751},{name:'诸暨市',lat:29.7137,lon:120.2363},
+ {name:'余姚市',lat:30.0372,lon:121.1546},{name:'慈溪市',lat:30.1697,lon:121.2665}
+];
+async function searchPlaces(){
+ const radius=Number($('radius').value),minimum=Number($('minimum').value);
+ if(minimum>=radius)throw Error('最小距离必须小于最大距离');
+ const q=`[out:json][timeout:18];(nwr(around:${radius},${position.lat},${position.lon})["boundary"="administrative"]["admin_level"~"^(5|6)$"]["name"~"市$"]["name"!~"街道|乡|镇|新区|开发区"];);out center tags;`;
+ try{
+  const elements=await overpass(q),seen=new Set();
+  const found=elements.map(el=>{
+   const t=el.tags||{},name=t['name:zh-Hans']||t['name:zh']||t.name||'';
+   const lat=el.center?.lat??el.lat,lon=el.center?.lon??el.lon;
+   if(!/市$/.test(name)||/街道|乡|镇|新区|开发区|自治州/.test(name)||!Number.isFinite(lat)||!Number.isFinite(lon))return null;
+   const dist=haversine(position,{lat,lon}),key=name+'|'+lat.toFixed(3)+'|'+lon.toFixed(3);
+   if(dist<minimum||dist>radius||seen.has(key))return null;seen.add(key);
+   return {name,lat,lon,dist,tags:t,source:'live'};
+  }).filter(Boolean);
+  if(found.length)return found;
+ }catch(err){console.warn('在线城市数据暂不可用，切换本地城市库：',err);}
+ const local=FALLBACK_CITIES.map(c=>({...c,dist:haversine(position,c),tags:{},source:'local'}))
+   .filter(c=>c.dist>=minimum&&c.dist<=radius);
+ if(local.length){
+  setStatus((currentCity||'定位成功')+' · 使用内置城市库 '+local.length+' 个候选城市',true);
+  return local;
+ }
+ throw Error('在线地图服务暂时不可用，内置城市库暂未覆盖你当前位置。请稍后重试，或在地图设置中调整范围。');
+}
+const colors=['#ffda42','#ffab55','#68c9c4','#ff7779','#a8e6cf','#ffd3b5','#b8e9a0','#bfc8ef','#f7b7e9','#a3d9c8'];
+let rotation=0, busy=false, cacheKey='';
+function paint(items){const c=$('wheel'),ctx=c.getContext('2d'),n=items.length,step=2*Math.PI/n;ctx.clearRect(0,0,800,800);for(let i=0;i<n;i++){const a=-Math.PI/2+i*step;ctx.beginPath();ctx.moveTo(400,400);ctx.arc(400,400,396,a,a+step);ctx.closePath();ctx.fillStyle=colors[i%colors.length];ctx.fill();ctx.strokeStyle='#222';ctx.lineWidth=3;ctx.stroke();ctx.save();ctx.translate(400,400);ctx.rotate(a+step/2);ctx.textAlign='center';ctx.fillStyle='#202020';ctx.font='bold 28px sans-serif';const name=Array.from(items[i].name);ctx.fillText(name.length>8?name.slice(0,7).join('')+'…':name.join(''),260,10,230);ctx.restore();}}
+paint(Array.from({length:10},(_,i)=>({name:['未知城市','周末旅行','随机惊喜','下一站','出发吧'][i%5]})));
+
+let history=[];try{history=JSON.parse(localStorage.getItem('citywheel-v3')||'[]');if(!Array.isArray(history))history=[];}catch(e){}
+function renderHistory(){const el=$('history');el.replaceChildren();$('historyCount').textContent=history.length+' 条记录';if(!history.length){const empty=document.createElement('div');empty.className='destination-history-empty';empty.textContent='还没有抽取记录，转动转盘后会显示在这里。';el.append(empty);return;}history.forEach((p,i)=>{const row=document.createElement('div');row.className='history-row';row.textContent=(history.length-i)+'. '+p.name+' · '+p.distance+' 公里 · '+p.time;el.append(row);});}
+function saveHistory(){try{localStorage.setItem('citywheel-v3',JSON.stringify(history));}catch(e){}renderHistory();}
+$('destinationToggle').addEventListener('click',()=>{const btn=$('destinationToggle'),panel=$('destinationHistoryPanel'),expanded=btn.getAttribute('aria-expanded')==='true';btn.setAttribute('aria-expanded',String(!expanded));panel.hidden=expanded;});
+function openDestinationPage(){
+ if(!last){$('hint').textContent='请先点击转盘抽取一个目的地。';return;}
+ $('destinationPage').hidden=false;
+ $('main').hidden=true;
+ $('destinationPage').setAttribute('aria-hidden','false');
+ document.body.style.overflow='';
+ window.scrollTo({top:0,behavior:'instant'});
+}
+$('destinationOpen').addEventListener('click',openDestinationPage);
+$('destinationText').addEventListener('click',openDestinationPage);
+$('backToWheel').addEventListener('click',()=>{
+ $('destinationPage').hidden=true;$('destinationPage').setAttribute('aria-hidden','true');
+ $('main').hidden=false;window.scrollTo({top:0,behavior:'smooth'});
+});
+
+$('clearHistory').onclick=()=>{if(confirm('确定清空旅行记录？')){history=[];saveHistory();}};renderHistory();
+const soundToggle=$('soundToggle');
+function syncSoundToggle(){const enabled=$('sound').checked;soundToggle.textContent=enabled?'🔊':'🔇';soundToggle.setAttribute('aria-label',enabled?'关闭转盘音效':'开启转盘音效');soundToggle.title=enabled?'关闭转盘音效':'开启转盘音效';soundToggle.setAttribute('aria-pressed',String(enabled));}
+soundToggle.addEventListener('click',()=>{$('sound').checked=!$('sound').checked;syncSoundToggle();if($('sound').checked)initAudio();});
+syncSoundToggle();
+let audio;
+function initAudio(){if(!$('sound').checked)return;try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();audio.resume();}catch(e){}}
+function beep(freq=450,duration=.06){if(!$('sound').checked||!audio)return;try{const o=audio.createOscillator(),g=audio.createGain();o.frequency.value=freq;g.gain.setValueAtTime(.055,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+duration);o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+duration);}catch(e){}}
+function celebrate(){for(let i=0;i<32;i++){const e=document.createElement('i');e.className='confetti';e.style.left=Math.random()*100+'vw';e.style.background=colors[i%colors.length];e.style.animationDelay=Math.random()*.5+'s';document.body.append(e);setTimeout(()=>e.remove(),2600);}beep(523,.18);setTimeout(()=>beep(659,.18),150);setTimeout(()=>beep(784,.3),300);}
+
+
+let favorites=[];let itinerary=[];
+try{favorites=JSON.parse(localStorage.getItem('citywheel-v32-favorites')||'[]');if(!Array.isArray(favorites))favorites=[];}catch(e){favorites=[];}
+try{itinerary=JSON.parse(localStorage.getItem('citywheel-v32-itinerary')||'[]');if(!Array.isArray(itinerary))itinerary=[];}catch(e){itinerary=[];}
+function persistSaved(){try{localStorage.setItem('citywheel-v32-favorites',JSON.stringify(favorites));localStorage.setItem('citywheel-v32-itinerary',JSON.stringify(itinerary));}catch(e){}renderSaved();}
+function renderSaved(){
+ const fav=$('favoriteList'),plan=$('itineraryList');fav.replaceChildren();plan.replaceChildren();
+ if(!favorites.length)fav.textContent='还没有收藏景点。点击景点旁边的“收藏”即可保存。';
+ favorites.forEach((p,i)=>appendSavedRow(fav,p,'取消收藏',()=>{favorites.splice(i,1);persistSaved();},true));
+ if(!itinerary.length)plan.textContent='还没有添加行程。';
+ itinerary.forEach((p,i)=>appendSavedRow(plan,p,'移除',()=>{itinerary.splice(i,1);persistSaved();},false,i));
+ const route=$('routeLink');
+ if(itinerary.length>=2){const dest=itinerary.map(p=>p.lat+','+p.lon);const origin=dest.shift();route.href='https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(origin)+'&destination='+encodeURIComponent(dest.pop())+(dest.length?'&waypoints='+encodeURIComponent(dest.join('|')):'')+'&travelmode=driving';route.style.pointerEvents='auto';route.style.opacity='1';$('routeNote').textContent='已安排 '+itinerary.length+' 个停靠点，按添加顺序串联。打开地图后可调整交通方式和路线。';}
+ else{route.href='#';route.style.pointerEvents='none';route.style.opacity='.45';$('routeNote').textContent='至少加入2个景点后即可生成路线。路线按添加顺序串联，实际路况和游览时间请在地图中确认。';}
+}
+function appendSavedRow(parent,p,action,callback,isFavorite,index){
+ const row=document.createElement('div');row.className='saved-row';
+ const title=document.createElement('div');title.className='saved-title';title.textContent=(index===undefined?'':'第'+(index+1)+'站 · ')+p.name;
+ const meta=document.createElement('div');meta.className='saved-meta';meta.textContent=(p.category||'景点')+' · '+(p.city||last?.name||'')+' · 距城市中心约 '+(p.dist/1000).toFixed(1)+' 公里';
+ const actions=document.createElement('div');actions.className='saved-actions';
+ const remove=document.createElement('button');remove.type='button';remove.textContent=action;remove.onclick=callback;actions.append(remove);
+ if(isFavorite){const add=document.createElement('button');add.type='button';add.textContent='加入行程';add.onclick=()=>{if(!itinerary.some(x=>x.key===p.key)){itinerary.push(p);persistSaved();}};actions.append(add);}
+ row.append(title,meta,actions);parent.append(row);
+}
+function renderNearbyList(containerId,countId,items,kind,p){
+ const box=$(containerId),count=$(countId);box.replaceChildren();
+ count.textContent=items.length+' 个';
+ if(!items.length){const empty=document.createElement('p');empty.className='list-state';empty.textContent='附近暂未找到地图记录。可以扩大搜索范围，或点击下方“查看更多”继续搜索。';box.append(empty);return;}
+ items.forEach((item,i)=>{
+  const key=item.name+'|'+item.lat.toFixed(5)+'|'+item.lon.toFixed(5);
+  const saved={...item,key,city:p.name};
+  const row=document.createElement('div');row.className='place-item';
+  const title=document.createElement('div');title.className='place-name';title.textContent=(i+1)+'. '+item.name;
+  const meta=document.createElement('div');meta.className='place-meta';meta.textContent=item.category+' · 距城市中心约 '+(item.dist/1000).toFixed(1)+' 公里';
+  const links=document.createElement('div');links.className='place-links';
+  const amap=document.createElement('a');amap.href='https://uri.amap.com/search?keyword='+encodeURIComponent(p.name+' '+item.name)+'&view=map';amap.target='_blank';amap.rel='noopener';amap.textContent='高德地图';
+  const baidu=document.createElement('a');baidu.href='https://api.map.baidu.com/place/search?query='+encodeURIComponent(item.name)+'&region='+encodeURIComponent(p.name)+'&output=html&src=citywheel';baidu.target='_blank';baidu.rel='noopener';baidu.textContent='百度地图';
+  const osm=document.createElement('a');osm.href='https://www.openstreetmap.org/?mlat='+item.lat+'&mlon='+item.lon+'#map=16/'+item.lat+'/'+item.lon;osm.target='_blank';osm.rel='noopener';osm.textContent='地图详情';
+  const save=document.createElement('button');save.type='button';save.textContent=favorites.some(x=>x.key===key)?'已收藏':'☆ 收藏';save.onclick=()=>{if(!favorites.some(x=>x.key===key)){favorites.push(saved);persistSaved();save.textContent='已收藏';}};
+  const add=document.createElement('button');add.type='button';add.textContent=itinerary.some(x=>x.key===key)?'已加入':'＋ 加入行程';add.onclick=()=>{if(!itinerary.some(x=>x.key===key)){itinerary.push(saved);persistSaved();add.textContent='已加入';}};
+  links.append(amap,baidu,osm,save,add);row.append(title,meta,links);box.append(row);
+ });
+}
+async function guide(p){
+ $('sightList').textContent='正在查询附近景点…';$('foodList').textContent='正在查询附近餐饮…';
+ $('sightCount').textContent='查询中';$('foodCount').textContent='查询中';
+ const radius=Number($('nearbyRadius').value||20000);
+ try{
+  const q=`[out:json][timeout:30];(nwr(around:${radius},${p.lat},${p.lon})["tourism"~"^(attraction|museum|viewpoint|zoo|aquarium|theme_park|gallery)$"]["name"];nwr(around:${radius},${p.lat},${p.lon})["historic"]["name"];nwr(around:${radius},${p.lat},${p.lon})["natural"~"^(beach|waterfall|peak|cave|hot_spring)$"]["name"];);out center tags 100;`;
+  const f=`[out:json][timeout:30];(nwr(around:${radius},${p.lat},${p.lon})["amenity"~"^(restaurant|cafe|fast_food|food_court|ice_cream)$"]["name"];);out center tags 100;`;
+  const [sights,foods]=await Promise.all([overpass(q),overpass(f)]);
+  if(last!==p)return;
+  const normalize=(arr,type)=>{const seen=new Set();return arr.map(el=>{const t=el.tags||{},lat=el.lat??el.center?.lat,lon=el.lon??el.center?.lon,name=getName(t);if(!name||!Number.isFinite(lat)||!Number.isFinite(lon))return null;const key=name+'|'+lat.toFixed(4)+'|'+lon.toFixed(4);if(seen.has(key))return null;seen.add(key);let category=type==='sight'?(t.tourism||t.historic||t.natural||'景点'):(t.amenity||'餐饮');const dist=haversine({lat:p.lat,lon:p.lon},{lat,lon});return {name,lat,lon,category,dist};}).filter(Boolean).sort((a,b)=>a.dist-b.dist);};
+  const a=normalize(sights,'sight'),b=normalize(foods,'food');
+  renderNearbyList('sightList','sightCount',a,'sight',p);
+  renderNearbyList('foodList','foodCount',b,'food',p);
+ }catch(e){
+  if(last!==p)return;
+  $('sightCount').textContent='暂不可用';$('foodCount').textContent='暂不可用';
+  $('sightList').textContent='景点数据服务暂时不可用。请稍后重试，或点击“查看更多景点”使用地图搜索。';
+  $('foodList').textContent='餐饮数据服务暂时不可用。请稍后重试，或点击“查看更多美食”使用地图搜索。';
+ }
+}
+$('nearbyRadius')?.addEventListener('change',()=>{if(last)guide(last);});
+$('clearItinerary')?.addEventListener('click',()=>{if(confirm('确定清空已安排的行程吗？')){itinerary=[];persistSaved();}});
+renderSaved();
+
+function showPlace(p){last=p;$('destinationPageTitle').textContent=p.name+' · 目的地探索';$('destinationPage').setAttribute('aria-hidden','false');$('destinationText').textContent=p.name;$('destinationRegion').textContent='正在查询所属省市…';$('resultKind').textContent='你的随机目的地';$('resultName').textContent=p.name;$('region').textContent='正在查询所属省市…';$('resultDistance').textContent='直线距离约 '+(p.dist/1000).toFixed(1)+' 公里';const name=encodeURIComponent(p.name);$('mapLink').href='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(p.lat+','+p.lon);$('amap').href='https://uri.amap.com/search?keyword='+name+'&view=map';$('bmap').href='https://api.map.baidu.com/place/search?query='+name+'&region=全国&output=html&src=citywheel';$('foodLink').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.name+' 特色美食');$('sightLink').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.name+' 旅游景点');$('result').classList.add('show');$('result').classList.remove('celebrate');void $('result').offsetWidth;$('result').classList.add('celebrate');$('hint').textContent='抽中啦！下一站：'+p.name;history.unshift({name:p.name,distance:(p.dist/1000).toFixed(1),time:new Date().toLocaleString('zh-CN')});history=history.slice(0,30);saveHistory();celebrate();reverse(p).then(a=>{if(last===p){const region=addressText(a);$('region').textContent=region||'所属省市暂不可用';$('destinationRegion').textContent=region||'所属省市暂不可用';if(region){$('amap').href='https://uri.amap.com/search?keyword='+encodeURIComponent(region+' '+p.name);$('bmap').href='https://api.map.baidu.com/place/search?query='+name+'&region='+encodeURIComponent(a.city||a.state||'全国')+'&output=html&src=citywheel';}}}).catch(()=>{if(last===p)$('region').textContent='所属省市暂不可用';});guide(p);}
+function sample(pool,n){const a=pool.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a.slice(0,n);}
+async function start(){if(busy)return;initAudio();busy=true;$('start').disabled=true;$('again').disabled=true;$('result').classList.remove('show');try{if(!position){$('hint').textContent='正在获取定位…';position=await getLocation();initRangeMap();updateCity();}if(Number($('minimum').value)>=Number($('radius').value))throw Error('最小距离必须小于最大距离');const key=position.lat+','+position.lon+','+$('radius').value+','+$('minimum').value;if(key!==cacheKey||!places.length){$('hint').textContent='正在搜索附近城市，请稍候…';places=await searchPlaces();cacheKey=key;}if(!places.length)throw new Error('这个距离范围内没有找到符合条件的地级市或县级市，请扩大最大距离或减小最小距离。');setStatus((currentCity||'定位成功')+' · 找到 '+places.length+' 个城市',true);let pool=places.filter(p=>!last||p.name!==last.name||p.lat!==last.lat);if(!pool.length)pool=places;const items=sample(pool,10);const index=Math.floor(Math.random()*items.length);const c=$('wheel');c.style.transition='none';c.style.transform='rotate(0deg)';paint(items);void c.offsetWidth;c.style.transition='transform 4s cubic-bezier(.12,.72,.12,1)';rotation=360*5+360-(index+.5)*360/items.length;c.style.transform='rotate('+rotation+'deg)';$('hint').textContent='转盘正在决定你的下一站…';for(let i=0;i<19;i++)setTimeout(()=>beep(380+i*12),Math.round(4000*(1-Math.pow(1-i/19,2))));await new Promise(r=>setTimeout(r,4100));showPlace(items[index]);}catch(e){$('hint').textContent=e.message||'搜索失败，请重试';}finally{busy=false;$('start').disabled=false;$('again').disabled=false;}}
+$('start').onclick=start;$('again').onclick=()=>{$('destinationPage').hidden=true;$('main').hidden=false;window.scrollTo({top:0,behavior:'smooth'});start();};$('locBtn').onclick=async()=>{if(busy)return;try{setStatus('正在定位…');position=await getLocation();initRangeMap();cacheKey='';currentCity='';await updateCity();}catch(e){setStatus(e.message);}};
+</script></body></html>
