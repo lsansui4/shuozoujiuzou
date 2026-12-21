@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>说走就走！· 随机旅行转盘 V3.4.6</title><style>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>说走就走！· 随机旅行转盘 V3.4.7</title><style>
 *{box-sizing:border-box}body{margin:0;background:#fff9e8;color:#202020;font-family:system-ui,sans-serif}main{max-width:900px;margin:auto;padding:24px 18px}header{text-align:center;margin:10px 0 30px}h1{display:inline-block;background:#ff7779;color:white;border:3px solid #202020;border-radius:12px;padding:10px 24px;box-shadow:4px 5px #202020;transform:rotate(-2deg);margin:0;font-size:30px}header p{font-size:14px;font-weight:600}.layout{display:grid;grid-template-columns:280px 1fr;gap:36px;align-items:start}.card{background:#fff;border:3px solid #202020;border-radius:22px;padding:20px;box-shadow:6px 6px #202020}label{display:block;font-weight:800;margin:22px 0 10px}button,select{font:inherit;color:inherit}button{cursor:pointer;font-weight:800;border:2px solid #202020;border-radius:10px;background:white;padding:10px}button:disabled{opacity:.6;cursor:wait}.locbtn{width:100%;background:#ffda42;margin:10px 0}.status{font-size:13px;line-height:1.6}.chips{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.chip.active{background:#a8e6cf}select{width:100%;padding:10px;border:2px solid #202020;border-radius:9px;background:white}.wheelarea{text-align:center;min-width:0}.wheelwrap{position:relative;width:min(100%,460px);aspect-ratio:1;margin:12px auto 20px;border:5px solid #202020;border-radius:50%;padding:7px;background:white;box-shadow:9px 10px #20202025}canvas{width:100%;height:100%;display:block;border-radius:50%;transition:transform 2.2s cubic-bezier(.12,.72,.12,1)}.pointer{position:absolute;z-index:2;top:-18px;left:50%;transform:translateX(-50%);width:28px;height:39px;background:#ff7779;border:3px solid #202020;border-radius:14px 14px 9px 9px;clip-path:polygon(0 0,100% 0,100% 70%,50% 100%,0 70%)}.start{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);width:82px;height:82px;border:4px solid #202020;border-radius:50%;background:#fff;font-size:22px;box-shadow:0 3px #202020}.hint{background:#202020;color:white;border-radius:30px;padding:12px;font-size:13px}.result{display:none;margin-top:20px;text-align:center}.result.show{display:block}.result h2{font-size:30px;margin:8px}.kind,.distance,.note{font-size:13px}.actions{display:flex;gap:10px;margin-top:15px}.actions a,.actions button{flex:1;border:2px solid #202020;border-radius:10px;padding:12px;text-decoration:none;color:#202020;font-weight:800;background:#a8e6cf}.actions button{background:#ffda42}.note{line-height:1.7;color:#555}.foot{text-align:center;font-size:12px;color:#666;margin:24px}.dot.ok{color:green}@media(max-width:650px){main{padding:18px 14px}.layout{grid-template-columns:1fr;gap:22px}.card{padding:15px}header{margin-bottom:20px}h1{font-size:26px}.wheelwrap{width:min(90%,400px)}}
 .history{margin-top:28px}.history h3{margin-top:0}.history-row{padding:10px 0;border-bottom:1px dashed #aaa;font-size:14px}.guide{text-align:left;border-top:2px dashed #ccc;margin-top:18px;padding-top:8px}.guide a{font-size:13px}.guide p{font-size:14px;line-height:1.6}
 .trip-builder{margin-top:18px;padding-top:14px;border-top:2px dashed #ccc;text-align:left}
@@ -31,7 +31,7 @@
   .range-presets button{flex:1;min-width:44px}
 }
 
-/* V3.4.6：手机排版、内嵌范围地图、快速转盘和地图搜索兜底 */
+/* V3.4.7：手机排版、内嵌范围地图、快速转盘和地图搜索兜底 */
 .destination-page-content .result{padding:16px!important}
 .destination-page-content .guide{border-top:0;margin-top:0;padding-top:0}
 .destination-page-content .guide>h3{margin:4px 0 6px;font-size:20px}
@@ -58,7 +58,7 @@
  .destination-detail-panel h2{font-size:23px}
 }
 
-/* V3.4.6 手机端紧凑布局与首页小地图 */
+/* V3.4.7 手机端紧凑布局与首页小地图 */
 .range-panel{margin-top:10px;padding-top:0}
 .range-inline-header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px}
 .range-inline-header strong{font-size:16px;white-space:nowrap}
@@ -588,7 +588,7 @@ main[hidden], #destinationPage[hidden] { display: none !important; }
     <input id="minRange" class="range-slider min-slider" type="range" min="0" max="295000" step="5000" value="30000">
     <label for="maxRange" class="range-heading"><span>黄色外圈 · 最大距离</span><span class="map-value max"><strong id="maxValue">250 公里</strong></span></label>
     <input id="maxRange" class="range-slider max-slider" type="range" min="30000" max="300000" step="5000" value="250000">
-    <div class="range-presets"><button type="button" data-max="100000">100km</button><button type="button" data-max="150000">150km</button><button type="button" data-max="200000">200km</button><button type="button" data-max="250000" class="selected">250km</button><button type="button" data-max="300000">300km</button></div>
+    <div class="range-presets"><button type="button" data-max="100000">100 公里</button><button type="button" data-max="150000">150 公里</button><button type="button" data-max="200000">200 公里</button><button type="button" data-max="250000" class="selected">250 公里</button><button type="button" data-max="300000">300 公里</button></div>
   </div>
 </details>
 <input id="radius" type="hidden" value="250000">
@@ -697,7 +697,8 @@ function initRangeMap(){
  if(!window.L){$('mapPlaceholder').textContent='地图组件加载失败，请检查网络连接；仍可使用下方滑动条设置范围。';return;}
  if(!rangeMap){
   const el=$('rangeMap');const placeholder=$('mapPlaceholder');if(placeholder)placeholder.remove();
-  rangeMap=L.map(el,{scrollWheelZoom:false}).setView([position.lat,position.lon],8);
+  rangeMap=L.map(el,{scrollWheelZoom:false,zoomControl:false}).setView([position.lat,position.lon],8);
+  L.control.zoom({zoomInTitle:'放大地图',zoomOutTitle:'缩小地图'}).addTo(rangeMap);
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap'}).addTo(rangeMap);
   centerMarker=L.circleMarker([position.lat,position.lon],{radius:7,color:'#fff',weight:3,fillColor:'#e34b4b',fillOpacity:1}).addTo(rangeMap).bindTooltip('你的位置');
   minCircle=L.circle([position.lat,position.lon],{radius:30000,color:'#269b78',weight:3,fillColor:'#68c9c4',fillOpacity:.18}).addTo(rangeMap);
@@ -727,7 +728,9 @@ $('locBtn').onclick=async()=>{try{setStatus('正在获取定位…');position=aw
 $('categories').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(!b)return;category=b.dataset.cat;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('active',x===b));$('result').classList.remove('show')});
 function haversine(a,b){const r=Math.PI/180,dLat=(b.lat-a.lat)*r,dLon=(b.lon-a.lon)*r,x=Math.sin(dLat/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(dLon/2)**2;return 6371000*2*Math.atan2(Math.sqrt(x),Math.sqrt(1-x))}
 function classify(tags){if(tags.place==='city'||tags.place==='town')return '城市';if(tags.amenity&&/restaurant|fast_food|food_court|ice_cream/.test(tags.amenity))return '美食';if(tags.amenity&&/cafe|coffee_shop|tea/.test(tags.amenity))return '咖啡馆';if(tags.leisure)return '公园/休闲';if(tags.tourism)return '景点';if(tags.historic)return '历史景点';if(tags.shop)return '购物';return '休闲娱乐'}
-function getName(tags){return tags['name:zh']||tags['name:ja']||tags.name||tags.brand||tags.operator||''}
+function getName(tags){return tags['name:zh-Hans']||tags['name:zh-CN']||tags['name:zh']||tags.name||tags.brand||tags.operator||''}
+const categoryLabels={attraction:'旅游景点',museum:'博物馆',viewpoint:'观景点',zoo:'动物园',aquarium:'水族馆',theme_park:'主题乐园',gallery:'画廊',castle:'城堡',monument:'纪念碑',memorial:'纪念设施',ruins:'遗址',temple:'寺庙',church:'教堂',beach:'海滩',waterfall:'瀑布',peak:'山峰',cave:'洞穴',hot_spring:'温泉',restaurant:'餐厅',cafe:'咖啡馆',fast_food:'快餐店',food_court:'美食广场',ice_cream:'冰淇淋店'};
+function chineseCategory(value,fallback='景点'){return categoryLabels[value]||(/\p{Script=Han}/u.test(value||'')?value:fallback)}
 
 async function overpass(query){
  const endpoints=[
@@ -747,7 +750,7 @@ async function overpass(query){
    if(!r.ok)throw Error('HTTP '+r.status);
    let data;
    try{data=JSON.parse(raw);}catch(_){throw Error('地图服务器返回了非 JSON 数据');}
-   if(data.remark)throw Error('地图查询繁忙：'+String(data.remark).slice(0,100));
+   if(data.remark)throw Error('地图查询繁忙，请稍后重试');
    if(!Array.isArray(data.elements))throw Error('地图数据格式异常');
    return data.elements;
   }catch(e){errors.push(e.name==='AbortError'?'连接超时':e.message||'网络错误');}
@@ -855,13 +858,13 @@ function renderSaved(){
  if(!itinerary.length)plan.textContent='还没有添加行程。';
  itinerary.forEach((p,i)=>appendSavedRow(plan,p,'移除',()=>{itinerary.splice(i,1);persistSaved();},false,i));
  const route=$('routeLink');
- if(itinerary.length>=2){const dest=itinerary.map(p=>p.lat+','+p.lon);const origin=dest.shift();route.href='https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(origin)+'&destination='+encodeURIComponent(dest.pop())+(dest.length?'&waypoints='+encodeURIComponent(dest.join('|')):'')+'&travelmode=driving';route.style.pointerEvents='auto';route.style.opacity='1';$('routeNote').textContent='已安排 '+itinerary.length+' 个停靠点，按添加顺序串联。打开地图后可调整交通方式和路线。';}
+ if(itinerary.length>=2){const dest=itinerary.map(p=>p.lat+','+p.lon);const origin=dest.shift();route.href='https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(origin)+'&destination='+encodeURIComponent(dest.pop())+(dest.length?'&waypoints='+encodeURIComponent(dest.join('|')):'')+'&travelmode=driving&hl=zh-CN';route.style.pointerEvents='auto';route.style.opacity='1';$('routeNote').textContent='已安排 '+itinerary.length+' 个停靠点，按添加顺序串联。打开地图后可调整交通方式和路线。';}
  else{route.href='#';route.style.pointerEvents='none';route.style.opacity='.45';$('routeNote').textContent='至少加入2个景点后即可生成路线。路线按添加顺序串联，实际路况和游览时间请在地图中确认。';}
 }
 function appendSavedRow(parent,p,action,callback,isFavorite,index){
  const row=document.createElement('div');row.className='saved-row';
  const title=document.createElement('div');title.className='saved-title';title.textContent=(index===undefined?'':'第'+(index+1)+'站 · ')+p.name;
- const meta=document.createElement('div');meta.className='saved-meta';meta.textContent=(p.category||'景点')+' · '+(p.city||last?.name||'')+' · 距城市中心约 '+(p.dist/1000).toFixed(1)+' 公里';
+ const meta=document.createElement('div');meta.className='saved-meta';meta.textContent=chineseCategory(p.category,'景点')+' · '+(p.city||last?.name||'')+' · 距城市中心约 '+(p.dist/1000).toFixed(1)+' 公里';
  const actions=document.createElement('div');actions.className='saved-actions';
  const remove=document.createElement('button');remove.type='button';remove.textContent=action;remove.onclick=callback;actions.append(remove);
  if(isFavorite){const add=document.createElement('button');add.type='button';add.textContent='加入行程';add.onclick=()=>{if(!itinerary.some(x=>x.key===p.key)){itinerary.push(p);persistSaved();}};actions.append(add);}
@@ -901,7 +904,7 @@ async function guide(p,only=null){
   if(only==='sight'){sightResult=settled[0];foodResult={status:'skipped'};}
   else if(only==='food'){sightResult={status:'skipped'};foodResult=settled[0];}
   else [sightResult,foodResult]=settled;
-  const normalize=(arr,type)=>{const seen=new Set();return arr.map(el=>{const t=el.tags||{},lat=el.lat??el.center?.lat,lon=el.lon??el.center?.lon,name=getName(t);if(!name||!Number.isFinite(lat)||!Number.isFinite(lon))return null;const key=name+'|'+lat.toFixed(4)+'|'+lon.toFixed(4);if(seen.has(key))return null;seen.add(key);const category=type==='sight'?(t.tourism||t.historic||t.natural||'景点'):(t.amenity||'餐饮');const dist=haversine({lat:p.lat,lon:p.lon},{lat,lon});return {name,lat,lon,category,dist};}).filter(Boolean).sort((a,b)=>a.dist-b.dist);};
+  const normalize=(arr,type)=>{const seen=new Set();return arr.map(el=>{const t=el.tags||{},lat=el.lat??el.center?.lat,lon=el.lon??el.center?.lon,name=getName(t);if(!name||!Number.isFinite(lat)||!Number.isFinite(lon))return null;const key=name+'|'+lat.toFixed(4)+'|'+lon.toFixed(4);if(seen.has(key))return null;seen.add(key);const category=type==='sight'?chineseCategory(t.tourism||t.historic||t.natural,'景点'):chineseCategory(t.amenity,'餐饮');const dist=haversine({lat:p.lat,lon:p.lon},{lat,lon});return {name,lat,lon,category,dist};}).filter(Boolean).sort((a,b)=>a.dist-b.dist);};
   if(sightResult.status==='fulfilled')renderNearbyList('sightList','sightCount',normalize(sightResult.value,'sight'),'sight',p);
   else if(sightResult.status!=='skipped'){sightCount.textContent='地图搜索';sightBox.textContent='在线景点列表暂时无法连接。下方高德、百度入口可直接搜索本市景点。';}
   if(foodResult.status==='fulfilled')renderNearbyList('foodList','foodCount',normalize(foodResult.value,'food'),'food',p);
@@ -932,7 +935,7 @@ function showPlace(p){
  $('region').textContent=fallbackText;
  $('resultDistance').textContent='直线距离约 '+(p.dist/1000).toFixed(1)+' 公里';
  const name=encodeURIComponent(p.name);
- $('mapLink').href='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(p.lat+','+p.lon);
+ $('mapLink').href='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(p.lat+','+p.lon)+'&hl=zh-CN';
  $('amap').href='https://uri.amap.com/search?keyword='+name+'&view=map';
  $('bmap').href='https://api.map.baidu.com/place/search?query='+name+'&region='+encodeURIComponent(fallbackRegion||'全国')+'&output=html&src=citywheel';
  $('foodLink').href='https://uri.amap.com/search?keyword='+encodeURIComponent(p.name+' 特色美食')+'&view=map';
